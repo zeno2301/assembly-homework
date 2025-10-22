@@ -1,0 +1,33 @@
+
+hello_checked:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000401000 <_start>:
+  401000:	b8 01 00 00 00       	mov    $0x1,%eax
+  401005:	bf 01 00 00 00       	mov    $0x1,%edi
+  40100a:	48 be 00 20 40 00 00 	movabs $0x402000,%rsi
+  401011:	00 00 00 
+  401014:	ba 0d 00 00 00       	mov    $0xd,%edx
+  401019:	0f 05                	syscall 
+  40101b:	48 83 f8 00          	cmp    $0x0,%rax
+  40101f:	7c 04                	jl     401025 <error_handler>
+  401021:	74 29                	je     40104c <exit>
+  401023:	eb 27                	jmp    40104c <exit>
+
+0000000000401025 <error_handler>:
+  401025:	b8 01 00 00 00       	mov    $0x1,%eax
+  40102a:	bf 02 00 00 00       	mov    $0x2,%edi
+  40102f:	48 be 0d 20 40 00 00 	movabs $0x40200d,%rsi
+  401036:	00 00 00 
+  401039:	ba 19 00 00 00       	mov    $0x19,%edx
+  40103e:	0f 05                	syscall 
+  401040:	b8 3c 00 00 00       	mov    $0x3c,%eax
+  401045:	bf 01 00 00 00       	mov    $0x1,%edi
+  40104a:	0f 05                	syscall 
+
+000000000040104c <exit>:
+  40104c:	b8 3c 00 00 00       	mov    $0x3c,%eax
+  401051:	48 31 ff             	xor    %rdi,%rdi
+  401054:	0f 05                	syscall 

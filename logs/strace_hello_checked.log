@@ -1,0 +1,4 @@
+execve("./hello_checked", ["./hello_checked"], 0x7ffdd1db47a0 /* 27 vars */) = 0
+write(1, "Hello world!\n", 13)          = 13
+exit(0)                                 = ?
++++ exited with 0 +++

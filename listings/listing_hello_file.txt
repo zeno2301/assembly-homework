@@ -1,0 +1,59 @@
+
+hello_file:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000401000 <_start>:
+  401000:	b8 02 00 00 00       	mov    $0x2,%eax
+  401005:	48 bf 00 20 40 00 00 	movabs $0x402000,%rdi
+  40100c:	00 00 00 
+  40100f:	be 41 02 00 00       	mov    $0x241,%esi
+  401014:	ba a4 01 00 00       	mov    $0x1a4,%edx
+  401019:	0f 05                	syscall 
+  40101b:	48 83 f8 00          	cmp    $0x0,%rax
+  40101f:	7c 2e                	jl     40104f <open_error>
+  401021:	49 89 c0             	mov    %rax,%r8
+  401024:	b8 01 00 00 00       	mov    $0x1,%eax
+  401029:	4c 89 c7             	mov    %r8,%rdi
+  40102c:	48 be 0b 20 40 00 00 	movabs $0x40200b,%rsi
+  401033:	00 00 00 
+  401036:	ba 0e 00 00 00       	mov    $0xe,%edx
+  40103b:	0f 05                	syscall 
+  40103d:	48 83 f8 00          	cmp    $0x0,%rax
+  401041:	7c 2e                	jl     401071 <write_error>
+  401043:	b8 03 00 00 00       	mov    $0x3,%eax
+  401048:	4c 89 c7             	mov    %r8,%rdi
+  40104b:	0f 05                	syscall 
+  40104d:	eb 53                	jmp    4010a2 <exit>
+
+000000000040104f <open_error>:
+  40104f:	b8 01 00 00 00       	mov    $0x1,%eax
+  401054:	bf 02 00 00 00       	mov    $0x2,%edi
+  401059:	48 be 19 20 40 00 00 	movabs $0x402019,%rsi
+  401060:	00 00 00 
+  401063:	ba 14 00 00 00       	mov    $0x14,%edx
+  401068:	0f 05                	syscall 
+  40106a:	bf 01 00 00 00       	mov    $0x1,%edi
+  40106f:	eb 2a                	jmp    40109b <exit_with_code>
+
+0000000000401071 <write_error>:
+  401071:	b8 01 00 00 00       	mov    $0x1,%eax
+  401076:	bf 02 00 00 00       	mov    $0x2,%edi
+  40107b:	48 be 2d 20 40 00 00 	movabs $0x40202d,%rsi
+  401082:	00 00 00 
+  401085:	ba 17 00 00 00       	mov    $0x17,%edx
+  40108a:	0f 05                	syscall 
+  40108c:	bf 02 00 00 00       	mov    $0x2,%edi
+  401091:	b8 03 00 00 00       	mov    $0x3,%eax
+  401096:	4c 89 c7             	mov    %r8,%rdi
+  401099:	0f 05                	syscall 
+
+000000000040109b <exit_with_code>:
+  40109b:	b8 3c 00 00 00       	mov    $0x3c,%eax
+  4010a0:	0f 05                	syscall 
+
+00000000004010a2 <exit>:
+  4010a2:	b8 3c 00 00 00       	mov    $0x3c,%eax
+  4010a7:	48 31 ff             	xor    %rdi,%rdi
+  4010aa:	0f 05                	syscall 
